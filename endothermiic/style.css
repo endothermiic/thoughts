@@ -24,18 +24,6 @@ a{color:inherit}
 .hero{background:var(--pink);padding:18px 24px 10px;overflow:hidden}
 .hero h1{margin:0;font-weight:500;line-height:.92;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;display:inline-block}
 .strip{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);text-align:center;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:3px 12px}
-/* split */
-.split{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ink)}
-.lav{background:var(--lav);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:520px}
-.lav h2{margin:0;font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1.2;text-transform:uppercase}
-.lav p{max-width:40ch;margin:16px 0 0}
-.scene{position:relative;border-left:1px solid var(--ink);min-height:520px;background:var(--sky)}
-.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scene .btn{position:absolute;left:16px;bottom:16px}
-.term{fill:#fff;stroke:var(--ink);stroke-width:2;transition:fill .2s}
-.term.on{fill:var(--orange)}
-.soma{fill:var(--orange);stroke:var(--ink);stroke-width:2.5;transform-box:fill-box;transform-origin:center;transition:transform .2s}
-.soma.on{transform:scale(1.14)}
 /* sections */
 .sec{padding:36px 24px;border-bottom:1px solid var(--ink)}
 .sec h2{margin:0 0 24px;font-weight:400;font-size:clamp(28px,4vw,48px);line-height:1.1;text-transform:uppercase}
@@ -46,15 +34,10 @@ a{color:inherit}
 .row h3{margin:0;font-weight:500;font-size:24px;line-height:1.15;text-transform:uppercase}
 .row p{margin:0 0 10px;max-width:60ch}
 .chip{display:inline-block;border:1px solid var(--ink);padding:0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:0 6px 4px 0}
-/* sim */
-.simband{background:var(--lav);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:.9fr 1.4fr}
-.simband>div{padding:32px 24px}
-.simband .r{background:var(--paper);border-left:1px solid var(--ink)}
-.simband h2{margin:0 0 12px;font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.1;text-transform:uppercase}
+/* inputs and readouts */
 canvas{width:100%;height:220px;display:block;border:1px solid var(--ink);background:var(--paper)}
 .read{display:flex;gap:24px;flex-wrap:wrap;margin:12px 0;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 .read b{display:block;font-size:30px;font-weight:500;letter-spacing:0}
-.slide{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:18px 0 6px}
 input[type=range]{width:100%;accent-color:var(--ink)}
 pre{margin:14px 0 0;border:1px solid var(--ink);padding:14px;font:13px/1.5 var(--mono);overflow-x:auto;background:var(--pink)}
 /* cards (projects) */
@@ -108,4 +91,23 @@ article.post h2.pt,.pt{font-weight:400;font-size:clamp(30px,5vw,64px);text-trans
 .foot a.big{display:block;text-decoration:none;font-size:clamp(28px,7.4vw,104px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;font-weight:500}
 .foot a.big:hover{text-decoration:underline}
 .foot div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-@media(max-width:860px){.split,.simband,.cards,.row{grid-template-columns:1fr}.scene{border-left:0;border-top:1px solid var(--ink)}.simband .r{border-left:0;border-top:1px solid var(--ink)}.links{gap:16px}.reader{grid-template-columns:1fr}.toc{display:none}article.post,.single{padding:36px 20px}.lrow{grid-template-columns:40px 1fr}.lrow .d{display:none}}
+@media(max-width:860px){.cards,.row{grid-template-columns:1fr}.links{gap:16px}.reader{grid-template-columns:1fr}.toc{display:none}article.post,.single{padding:36px 20px}.lrow{grid-template-columns:40px 1fr}.lrow .d{display:none}}
+
+/* ===== Hodgkin-Huxley section (home page) ===== */
+.hh{background:var(--lav);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr)}
+.hh>.ctl{padding:28px 24px;display:flex;flex-direction:column;gap:16px}
+.hh>.ctl{min-width:0}
+.hh>.out{background:var(--paper);border-left:1px solid var(--ink);padding:20px 24px;min-width:0}
+.hh h2{margin:0;font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.1;text-transform:uppercase}
+.hh canvas{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.modes button{border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:4px 12px;font:inherit;font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.modes button.on{background:var(--ink);color:var(--paper)}
+.ctl label{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.ctl label b{font-weight:500}
+.status{font-size:13px;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--ink);padding:8px 12px;background:var(--paper);min-height:3.4em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 4px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}
+.gates{margin:6px 0 14px;max-width:70ch}
+.hh .read b{font-size:24px}
+@media(max-width:860px){.hh{grid-template-columns:minmax(0,1fr)}.hh>.out{padding:16px 14px}.hh>.out{border-left:0;border-top:1px solid var(--ink)}}

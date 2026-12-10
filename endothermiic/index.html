@@ -11,67 +11,39 @@
 <div class="page">
 <div id="nav"></div>
 <header>
-  <div class="hero"><h1 class="fit" data-site="name">[Your Name]</h1></div>
+  <div class="hero"><h1 class="fit" data-site="name">Your Name</h1></div>
   <div class="strip" data-site="tagline"></div>
 </header>
 
-<div class="split">
-  <div class="lav">
-    <div>
-      <h2>Silicon<br>to signal</h2>
-      <p>[Two sentences in your own voice about what you build and why the brain is the most interesting circuit there is.]</p>
-    </div>
-    <div><a class="btn" href="projects.html">See the work</a></div>
+<section class="hh" id="sim">
+  <div class="ctl">
+    <h2>Drive<br>a neuron</h2>
+    <p style="margin:0">A Hodgkin–Huxley model of a squid giant axon. Pick a stimulus, change its strength, and watch the voltage and the three gates that shape every action potential.</p>
+    <div class="modes" id="modes" role="group" aria-label="Stimulus type"></div>
+    <div id="c-amp"><label for="amp">Strength <b id="vAmp"></b></label><input id="amp" type="range" min="-40" max="40" step="0.5" value="10"></div>
+    <div id="c-wid"><label for="wid">Pulse width <b id="vWid"></b></label><input id="wid" type="range" min="0.2" max="10" step="0.1" value="1"></div>
+    <div id="c-ex"><label for="ex"><span id="exLab">Rate</span> <b id="vEx"></b></label><input id="ex" type="range" min="10" max="200" step="5" value="50"></div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="read"><span>Spikes<b id="rSp">0</b></span><span>Peak mV<b id="rPk">0</b></span><span>Min mV<b id="rMin">0</b></span></div>
+    <div><button class="btn" id="replay">Replay</button></div>
   </div>
-  <div class="scene">
-    <!-- To use a photo instead, replace this svg with: <img src="photos/hero.jpg" alt="..."> -->
-    <svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a neuron on a blue sky above pink ground; a spike travels along it when you press fire">
-      <rect width="640" height="560" fill="var(--sky)"/>
-      <rect y="440" width="640" height="120" fill="var(--ground)"/>
-      <rect y="436" width="640" height="8" fill="var(--orange)"/>
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <g stroke="var(--teal)" stroke-width="11"><path d="M290 222C240 180 200 190 150 120"/><path d="M285 252C230 252 190 282 120 272"/><path d="M298 286C250 332 220 342 170 402"/></g>
-        <g stroke="var(--teal)" stroke-width="6"><path d="M205 188L190 130M120 272L96 232M120 272L92 304M222 340L250 392"/></g>
-        <g stroke="#fbd5d5" stroke-width="11"><path d="M366 250C430 250 470 200 520 200"/><path d="M520 200L580 150"/><path d="M520 200L592 205"/><path d="M520 200C550 240 560 260 580 280"/></g>
-        <path id="travel" d="M150 120C200 190 240 180 290 222L320 250L366 250C430 250 470 200 520 200" stroke="none"/>
-      </g>
-      <circle class="soma" id="soma" cx="322" cy="252" r="46"/>
-      <circle class="term" cx="580" cy="150" r="13"/><circle class="term" cx="592" cy="205" r="13"/><circle class="term" cx="580" cy="280" r="13"/>
-      <circle id="dot" cx="150" cy="120" r="10" fill="#ff4b3e" stroke="#0b0b0b" stroke-width="2" style="opacity:0"/>
-      <text x="16" y="500" font-family="Space Grotesk" font-size="13" letter-spacing="1" fill="#0b0b0b">NEURON 001 / SPIKE TRAIN</text>
-    </svg>
-    <button class="btn" id="fire">Fire a spike</button>
+  <div class="out">
+    <canvas id="hh" width="1000" height="720" role="img" aria-label="Plots of membrane voltage, the m, h and n gating variables, and the stimulus current over 100 milliseconds. Negative currents are allowed"></canvas>
+    <div class="legend"><span><i style="background:var(--ink)"></i>V</span><span><i style="background:var(--orange)"></i>m sodium opens</span><span><i style="background:var(--teal)"></i>h sodium inactivates</span><span><i style="background:var(--sky)"></i>n potassium opens</span></div>
+    <p class="gates"><b>m</b> rises first and starts the upswing. <b>h</b> follows and shuts sodium off. <b>n</b> opens late and pulls the voltage back down. Move your cursor or finger over the plot to read exact values. Try a negative pulse: the neuron can fire when it is released.</p>
+    <div class="read"><span>t ms<b id="cT">–</b></span><span>V mV<b id="cV">–</b></span><span>m<b id="cM">–</b></span><span>h<b id="cH">–</b></span><span>n<b id="cN">–</b></span><span>I µA/cm²<b id="cI">–</b></span></div>
+<pre>C · dV/dt = I − gNa·m³h·(V − ENa) − gK·n⁴·(V − EK) − gL·(V − EL)
+dx/dt = αx(V)·(1 − x) − βx(V)·x          for x = m, h, n
+gNa = 120   gK = 36   gL = 0.3 mS/cm²    C = 1 µF/cm²
+ENa = +50   EK = −77  EL = −54.4 mV      rest = −65 mV</pre>
   </div>
-</div>
+</section>
 
 <section class="sec">
     <h2>Things I've Done<a href="about.html">Full story ↗</a></h2>
-  <div class="row"><div class="y">Now</div><h3>Selective Stimulation of the Vagus Nerve – Yoo Lab</h3><div><p>Can we design an electrode cuff that can provide the same therapeutic benefits while reducing harmful off-target effects? </p><span class="chip">Python</span><span class="chip">COMSOL</span></div></div>
-    <div class="row"><div class="y">2025-2026</div><h3>Design Engineer – Cadence Design Systems</h3><div><p></p><span class="chip">Verilog</span><span class="chip">Xcelium/Jasper</span><span class="chip">Bash</span></div></div>
-  <div class="row"><div class="y">2024</div><h3>Deep Learning Research Intern – ISML</h3><div><p></p><span class="chip">Python</span><span class="chip">Verilog</span></div></div>
-</section>
-
-<section class="simband" id="sim">
-  <div>
-    <h2>Drive<br>a neuron</h2>
-    <p>The same leaky integrate-and-fire logic as an RTL module, running live in your browser. It only fires once the input reaches 63.</p>
-    <label class="slide" for="isyn">Input current</label>
-    <input id="isyn" type="range" min="0" max="127" value="70">
-    <div class="read"><span>I_SYN<b id="rIn">70</b></span><span>Threshold<b>1000</b></span><span>Spikes / 350 ticks<b id="rSp">0</b></span></div>
-  </div>
-  <div class="r">
-    <canvas id="scope" width="900" height="260" role="img" aria-label="Live plot of a simulated neuron's membrane potential and spikes"></canvas>
-<pre>module lif #(parameter TH = 16'd1000)(
-  input clk, rst, input [7:0] i_syn,
-  output reg spike);
-  reg [15:0] v;
-  always @(posedge clk) begin
-    if (rst) v &lt;= 0;
-    else if (v &gt;= TH) begin v &lt;= 0; spike &lt;= 1; end
-    else begin v &lt;= v - (v &gt;&gt; 4) + i_syn; spike &lt;= 0; end
-  end
-endmodule</pre>
-  </div>
+  <div class="row"><div class="y">Now</div><h3>Selective Stimulation of the Vagus Nerve – Yoo Lab</h3><div><p>Can we design an electrode cuff that can provide the same therapeutic benefits while reducing harmful off-target effects? </p><span class="chip">Python</span><span class="chip">COMSOL</span></div></div>
+    <div class="row"><div class="y">2025-2026</div><h3>Design Engineer – Cadence Design Systems</h3><div><p></p><span class="chip">Verilog</span><span class="chip">Xcelium/Jasper</span><span class="chip">Bash</span></div></div>
+  <div class="row"><div class="y">2024</div><h3>Deep Learning Research Intern – ISML</h3><div><p></p><span class="chip">Python</span><span class="chip">Verilog</span></div></div>
 </section>
 
 <section class="sec" id="work">
@@ -89,41 +61,153 @@ endmodule</pre>
 <script src="content.js"></script>
 <script src="site.js"></script>
 <script>
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const tr=document.getElementById('travel'),len=tr.getTotalLength(),dot=document.getElementById('dot'),soma=document.getElementById('soma'),terms=[...document.querySelectorAll('.term')];
-let busy=false;
-const flash=el=>{el.classList.add('on');setTimeout(()=>el.classList.remove('on'),600)};
-function fire(){
-  if(busy)return;busy=true;
-  if(reduce){flash(soma);terms.forEach(flash);busy=false;return}
-  const t0=performance.now(),dur=1700;let hit=false;
-  (function step(t){
-    const p=Math.min((t-t0)/dur,1),pt=tr.getPointAtLength(p*len);
-    dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.style.opacity=1;
-    if(!hit&&p>.42){hit=true;flash(soma)}
-    if(p<1)requestAnimationFrame(step);else{dot.style.opacity=0;terms.forEach(flash);busy=false}
-  })(t0);
+/* ===== Hodgkin-Huxley neuron (classic squid axon, 6.3 C) =====
+   Gates and voltage are advanced with exponential updates, which stay
+   stable even for strong negative currents. */
+const P={C:1,gNa:120,gK:36,gL:.3,ENa:50,EK:-77,EL:-54.387};
+const vt=(x,y)=>Math.abs(x)<1e-7?y+x/2:x/(1-Math.exp(-x/y));
+const am=V=>.1*vt(V+40,10),bm=V=>4*Math.exp(-(V+65)/18);
+const ah=V=>.07*Math.exp(-(V+65)/20),bh=V=>1/(1+Math.exp(-(V+35)/10));
+const an=V=>.01*vt(V+55,10),bn=V=>.125*Math.exp(-(V+65)/80);
+
+const DUR=100,T0=5,DT=.005,REC=10,AMAX=40,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// stimulus types: add your own by adding an entry here and a case in stim()
+const MODES={
+  pulse:{label:'Single pulse',amp:10,wid:1},
+  step :{label:'Sustained',   amp:10},
+  train:{label:'Pulse train', amp:12,wid:1,ex:{label:'Rate',unit:' Hz',min:10,max:200,step:5,val:50}}
+};
+let mode='pulse',D=null,cur=-1,anim=null;
+const $=id=>document.getElementById(id),amp=$('amp'),wid=$('wid'),ex=$('ex');
+
+function stim(t){
+  const A=+amp.value,W=+wid.value,S=+ex.value;
+  if(mode==='step')return t>=T0?A:0;
+  if(mode==='pulse')return t>=T0&&t<T0+W?A:0;
+  const per=1000/S,k=Math.floor((t-T0)/per);                       // train
+  return t>=T0&&((t-T0)-k*per)<W?A:0;
 }
-document.getElementById('fire').addEventListener('click',fire);
-if(!reduce)setInterval(fire,4000);
-const TH=1000,N=350,cv=document.getElementById('scope'),cx=cv.getContext('2d');
-const inp=document.getElementById('isyn'),rIn=document.getElementById('rIn'),rSp=document.getElementById('rSp');
-let v=0,vs=new Array(N).fill(0),sp=new Array(N).fill(0);
-function tick(){const i=+inp.value;let s=0;if(v>=TH){v=0;s=1}else{v=v-(v>>4)+i}vs.push(v);sp.push(s);vs.shift();sp.shift()}
-function draw(){
-  const W=cv.width,H=cv.height,css=getComputedStyle(document.documentElement);
-  cx.clearRect(0,0,W,H);
-  const y=x=>H-14-(Math.min(x,1150)/1150)*(H-28);
-  cx.setLineDash([6,6]);cx.strokeStyle='#999';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,y(TH));cx.lineTo(W,y(TH));cx.stroke();cx.setLineDash([]);
-  cx.strokeStyle=css.getPropertyValue('--orange').trim();cx.lineWidth=3;
-  sp.forEach((s,k)=>{if(s){const x=k/(N-1)*W;cx.beginPath();cx.moveTo(x,6);cx.lineTo(x,H-6);cx.stroke()}});
-  cx.strokeStyle=css.getPropertyValue('--ink').trim();cx.lineWidth=2.5;cx.beginPath();
-  vs.forEach((q,k)=>{const x=k/(N-1)*W;k?cx.lineTo(x,y(q)):cx.moveTo(x,y(q))});cx.stroke();
-  rSp.textContent=sp.reduce((a,b)=>a+b,0);
+function simulate(){
+  let V=-65,m=am(V)/(am(V)+bm(V)),h=ah(V)/(ah(V)+bh(V)),n=an(V)/(an(V)+bn(V));
+  const d={t:[],V:[],m:[],h:[],n:[],I:[],spikes:0,peak:-999,min:999,first:null};let above=false;
+  for(let k=0;k<=DUR/DT;k++){
+    const t=k*DT,I=stim(t);
+    if(k%REC===0){d.t.push(t);d.V.push(V);d.m.push(m);d.h.push(h);d.n.push(n);d.I.push(I)}
+    let a=am(V),b=bm(V),x=a/(a+b);m=x+(m-x)*Math.exp(-DT*(a+b));
+    a=ah(V);b=bh(V);x=a/(a+b);h=x+(h-x)*Math.exp(-DT*(a+b));
+    a=an(V);b=bn(V);x=a/(a+b);n=x+(n-x)*Math.exp(-DT*(a+b));
+    const gNa=P.gNa*m*m*m*h,gK=P.gK*n*n*n*n,g=gNa+gK+P.gL,Vi=(I+gNa*P.ENa+gK*P.EK+P.gL*P.EL)/g;
+    V=Vi+(V-Vi)*Math.exp(-DT*g/P.C);
+    if(V>0&&!above){above=true;d.spikes++;if(d.first==null)d.first=t}
+    if(V<-20)above=false;
+    if(V>d.peak)d.peak=V;if(V<d.min)d.min=V;
+  }
+  d.vlo=Math.min(-90,Math.floor((d.min-5)/20)*20);
+  return d;
 }
-inp.addEventListener('input',()=>{rIn.textContent=inp.value;if(reduce){v=0;for(let k=0;k<N;k++)tick();draw()}});
-if(reduce){for(let k=0;k<N;k++)tick();draw()}
-else(function loop(){tick();tick();tick();draw();requestAnimationFrame(loop)})();
+
+/* ---- drawing (sized to the canvas, sharp on high-density screens) ---- */
+const cv=$('hh'),cx=cv.getContext('2d');
+let CW=600,CH=432,X0=64,X1=586,FS=12,lastW=0,lastDpr=0;const PAN={V:[0,0],G:[0,0],I:[0,0]};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tx=t=>X0+t/DUR*(X1-X0);
+const ty=(p,v,lo,hi)=>PAN[p][1]-(v-lo)/(hi-lo)*(PAN[p][1]-PAN[p][0]);
+function layout(){
+  const w=Math.max(260,Math.floor(cv.clientWidth)||600),narrow=w<560,dpr=Math.min(window.devicePixelRatio||1,3);
+  const h=Math.round(Math.max(360,Math.min(760,w*(narrow?1.1:.72))));
+  lastW=w;lastDpr=dpr;CW=w;CH=h;FS=narrow?11:12;X0=narrow?44:64;X1=w-14;
+  cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+  const gap=narrow?26:30,avail=h-18-46-2*gap;
+  PAN.V=[18,18+avail*.5];PAN.G=[PAN.V[1]+gap,PAN.V[1]+gap+avail*.28];PAN.I=[PAN.G[1]+gap,PAN.G[1]+gap+avail*.22];
+}
+function line(arr,p,lo,hi,col,w,upTo){
+  cx.strokeStyle=col;cx.lineWidth=w;cx.lineJoin='round';cx.beginPath();
+  for(let i=0;i<D.t.length&&D.t[i]<=upTo;i++){const x=tx(D.t[i]),y=ty(p,arr[i],lo,hi);i?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.stroke();
+}
+function draw(upTo=DUR){
+  if(!D)return;
+  const ink=css('--ink'),or=css('--orange'),teal=css('--teal'),sky=css('--sky'),lav=css('--lav'),vlo=D.vlo,vhi=60;
+  cx.clearRect(0,0,CW,CH);cx.font=FS+'px "JetBrains Mono",monospace';cx.fillStyle=ink;
+  const step=CW<560?20:10;
+  for(let t=0;t<=DUR;t+=step){cx.strokeStyle='#efefef';cx.lineWidth=1;cx.beginPath();cx.moveTo(tx(t),PAN.V[0]);cx.lineTo(tx(t),PAN.I[1]);cx.stroke()}
+  const grid=(p,lo,hi,ticks)=>{
+    cx.strokeStyle='#e3e3e3';cx.lineWidth=1;cx.textAlign='right';cx.fillStyle=ink;
+    ticks.forEach(v=>{const y=ty(p,v,lo,hi);cx.beginPath();cx.moveTo(X0,y);cx.lineTo(X1,y);cx.stroke();cx.fillText(v,X0-8,y+4)});
+    cx.strokeStyle=ink;cx.strokeRect(X0,PAN[p][0],X1-X0,PAN[p][1]-PAN[p][0]);
+  };
+  const vt2=[];for(let v=40;v>=vlo;v-=40)vt2.push(v);
+  grid('V',vlo,vhi,vt2);grid('G',0,1,[0,.5,1]);grid('I',-AMAX,AMAX,[-40,0,40]);
+  cx.textAlign='left';cx.fillStyle=ink;
+  cx.fillText('VOLTAGE (mV)',X0+8,PAN.V[0]+16);cx.fillText('GATES',X0+8,PAN.G[0]+16);cx.fillText(CW<560?'STIMULUS':'STIMULUS (µA/cm²)',X0+8,PAN.I[0]+16);
+  cx.textAlign='center';for(let t=0;t<=DUR;t+=step)cx.fillText(t,tx(t),PAN.I[1]+20);cx.fillText('time (ms)',(X0+X1)/2,PAN.I[1]+38);
+  // stimulus, filled from the zero line
+  const y0=ty('I',0,-AMAX,AMAX);
+  cx.fillStyle=lav;cx.strokeStyle=ink;cx.lineWidth=2;cx.beginPath();cx.moveTo(tx(0),y0);
+  let last=0;for(let i=0;i<D.t.length&&D.t[i]<=upTo;i++){cx.lineTo(tx(D.t[i]),ty('I',D.I[i],-AMAX,AMAX));last=D.t[i]}
+  cx.lineTo(tx(last),y0);cx.closePath();cx.fill();cx.stroke();
+  cx.strokeStyle=ink;cx.lineWidth=1;cx.beginPath();cx.moveTo(X0,y0);cx.lineTo(X1,y0);cx.stroke();
+  // gates, then voltage
+  line(D.m,'G',0,1,or,2.4,upTo);line(D.h,'G',0,1,teal,2.4,upTo);line(D.n,'G',0,1,sky,2.4,upTo);
+  line(D.V,'V',vlo,vhi,ink,2.8,upTo);
+  if(cur>=0&&cur<D.t.length){
+    const x=tx(D.t[cur]);cx.setLineDash([5,5]);cx.strokeStyle=ink;cx.lineWidth=1;cx.beginPath();cx.moveTo(x,PAN.V[0]);cx.lineTo(x,PAN.I[1]);cx.stroke();cx.setLineDash([]);
+    [[D.V[cur],'V',vlo,vhi,ink],[D.m[cur],'G',0,1,or],[D.h[cur],'G',0,1,teal],[D.n[cur],'G',0,1,sky]].forEach(([v,p,lo,hi,c])=>{cx.fillStyle=c;cx.beginPath();cx.arc(x,ty(p,v,lo,hi),5,0,7);cx.fill()});
+  }
+}
+function readout(){
+  const set=(id,v)=>$(id).textContent=v;
+  if(cur<0){['cT','cV','cM','cH','cN','cI'].forEach(id=>set(id,'–'));return}
+  set('cT',D.t[cur].toFixed(1));set('cV',D.V[cur].toFixed(1));set('cM',D.m[cur].toFixed(2));set('cH',D.h[cur].toFixed(2));set('cN',D.n[cur].toFixed(2));set('cI',D.I[cur].toFixed(1));
+}
+
+/* ---- controls ---- */
+function status(){
+  const n=D.spikes,A=+amp.value,pl=n>1?'s':'';let msg;
+  if(A===0)msg='No current is being injected, so the neuron stays at rest (−65 mV).';
+  else if(!n)msg=A<0?'Hyperpolarized. The negative current pushed the voltage away from threshold, so there is no action potential.':'Subthreshold. The sodium gates opened a little, but the leak and potassium won, so no action potential.';
+  else if(A<0)msg=n+' action potential'+pl+' after the negative current switched off (anode-break excitation). Hyperpolarization raised h and lowered n, so the neuron was primed to fire as the voltage recovered.';
+  else msg=n+' action potential'+pl+'.';
+  if(D.min<-130)msg+=' The voltage went far below anything a real axon would reach.';
+  $('status').textContent=msg;
+  $('rSp').textContent=n;$('rPk').textContent=D.peak.toFixed(0);$('rMin').textContent=D.min.toFixed(0);
+}
+function labels(){
+  const A=+amp.value;$('vAmp').textContent=(A>0?'+':'')+A+' µA/cm²';$('vWid').textContent=(+wid.value).toFixed(1)+' ms';
+  const e=MODES[mode].ex;if(e)$('vEx').textContent=ex.value+e.unit;
+}
+function update(replay){
+  labels();D=simulate();status();readout();cancelAnimationFrame(anim);
+  if(replay&&!reduce)play();else draw();
+}
+function play(){
+  const t0=performance.now(),dur=3200;
+  (function step(now){const p=Math.min((now-t0)/dur,1);draw(p*DUR);if(p<1)anim=requestAnimationFrame(step)})(t0);
+}
+function setMode(m){
+  mode=m;const c=MODES[m];
+  amp.value=c.amp;$('c-wid').hidden=!c.wid;if(c.wid)wid.value=c.wid;
+  $('c-ex').hidden=!c.ex;
+  if(c.ex){$('exLab').textContent=c.ex.label;ex.min=c.ex.min;ex.max=c.ex.max;ex.step=c.ex.step;ex.value=c.ex.val}
+  [...$('modes').children].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  update(true);
+}
+$('modes').innerHTML=Object.entries(MODES).map(([k,c])=>`<button data-m="${k}">${c.label}</button>`).join('');
+$('modes').addEventListener('click',e=>{if(e.target.dataset.m)setMode(e.target.dataset.m)});
+[amp,wid,ex].forEach(el=>el.addEventListener('input',()=>update(false)));
+$('replay').addEventListener('click',()=>update(true));
+const scrub=e=>{
+  const r=cv.getBoundingClientRect(),t=(e.clientX-r.left-X0)/(X1-X0)*DUR;
+  cur=t>=0&&t<=DUR?Math.round(t/(DT*REC)):-1;readout();cancelAnimationFrame(anim);draw();
+};
+cv.addEventListener('pointermove',scrub);cv.addEventListener('pointerdown',scrub);
+cv.addEventListener('pointerleave',()=>{cur=-1;readout();draw()});
+// keep it sharp and correctly sized when the window changes
+function relayout(){if(Math.floor(cv.clientWidth)===lastW&&Math.min(window.devicePixelRatio||1,3)===lastDpr)return;layout();draw()}
+if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(relayout)).observe(cv.parentElement);
+addEventListener('resize',relayout);
+if(document.fonts)document.fonts.ready.then(()=>draw());
+layout();setMode('pulse');
 </script>
 </body>
 </html>
